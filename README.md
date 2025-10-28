@@ -1,6 +1,6 @@
 # 🍔 Cravfood - Food Delivery Web Application
 
-![Cravfood Banner](https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&h=300&fit=crop)
+![Cravfood Banner](public/website.png)
 
 A modern, responsive food delivery web application built with **Next.js 14+**, **TypeScript**, **Tailwind CSS**, and **shadcn/ui**. Features a beautiful UI, smooth animations, and complete shopping cart functionality - all frontend-only with mocked data.
 
