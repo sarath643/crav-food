@@ -14,13 +14,12 @@ import { Input } from '@/components/ui/input';
 import { Search, SlidersHorizontal } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useState, useMemo, useEffect } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'rating';
 type CategoryFilter = 'all' | FoodItem['category'];
 
 export default function MenuPage() {
-  const router = useRouter();
   const searchParams = useSearchParams();
 
   const [searchQuery, setSearchQuery] = useState('');
