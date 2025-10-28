@@ -184,7 +184,7 @@ export default function CheckoutPage() {
                         name='address'
                         value={formData.address}
                         onChange={handleInputChange}
-                        placeholder='123 Main Street, Apt 4B'
+                        placeholder='123 Main Kavala, 456'
                         required
                         className='rounded-xl'
                       />
@@ -197,7 +197,7 @@ export default function CheckoutPage() {
                           name='city'
                           value={formData.city}
                           onChange={handleInputChange}
-                          placeholder='New York'
+                          placeholder='Thrissur'
                           required
                           className='rounded-xl'
                         />
@@ -209,7 +209,7 @@ export default function CheckoutPage() {
                           name='zipCode'
                           value={formData.zipCode}
                           onChange={handleInputChange}
-                          placeholder='10001'
+                          placeholder='680001'
                           required
                           className='rounded-xl'
                         />

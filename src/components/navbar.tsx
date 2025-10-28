@@ -32,6 +32,15 @@ export function Navbar() {
     <nav className='sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
         <div className='flex justify-between items-center h-16'>
+          {/* Mobile Menu Button */}
+          <Button
+            variant='ghost'
+            size='icon'
+            className='md:hidden rounded-xl'
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            {mobileMenuOpen ? <X className='w-6 h-6' /> : <Menu className='w-6 h-6' />}
+          </Button>
+
           {/* Logo */}
           <Link href='/' className='flex items-center gap-2 group'>
             <div className='bg-orange-500 p-2 rounded-xl transition-transform duration-300 group-hover:scale-110'>
@@ -40,6 +49,17 @@ export function Navbar() {
             <span className='text-2xl font-bold text-gray-900'>
               Crav<span className='text-orange-500'>food</span>
             </span>
+          </Link>
+
+          <Link href='/cart' className='md:hidden'>
+            <Button variant='ghost' size='icon' className='relative rounded-xl hover:bg-orange-50'>
+              <ShoppingCart className='w-5 h-5' />
+              {totalItems > 0 && (
+                <Badge className='absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-orange-500 text-white text-xs'>
+                  {totalItems}
+                </Badge>
+              )}
+            </Button>
           </Link>
 
           {/* Desktop Navigation */}
@@ -97,15 +117,6 @@ export function Navbar() {
               </Link>
             )}
           </div>
-
-          {/* Mobile Menu Button */}
-          <Button
-            variant='ghost'
-            size='icon'
-            className='md:hidden rounded-xl'
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-            {mobileMenuOpen ? <X className='w-6 h-6' /> : <Menu className='w-6 h-6' />}
-          </Button>
         </div>
       </div>
 
@@ -119,6 +130,8 @@ export function Navbar() {
             transition={{ duration: 0.3 }}
             className='md:hidden border-t border-gray-200 bg-white'>
             <div className='px-4 py-4 space-y-3'>
+              {user && <p className='px-4 py-2 text-base text-gray-600'>Hi, {user.name}</p>}
+
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -143,8 +156,7 @@ export function Navbar() {
 
               <div className='pt-3 border-t border-gray-200'>
                 {user ? (
-                  <div className='space-y-2'>
-                    <p className='px-4 text-sm text-gray-600'>Hi, {user.name}</p>
+                  <div className=''>
                     <Button
                       onClick={() => {
                         logout();

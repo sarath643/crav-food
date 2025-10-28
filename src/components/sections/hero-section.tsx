@@ -6,7 +6,7 @@ export default function HeroSection() {
     <section
       // id='hero'
       className='relative  bg-linear-to-br from-orange-500 via-orange-600 to-orange-700 text-white overflow-hidden'>
-      <div className='absolute top-0 right-0 w-[80%] h-full overflow-hidden'>
+      <div className='absolute top-0 right-0 w-full md:w-[80%] h-full overflow-hidden'>
         <video
           autoPlay
           loop
